@@ -6,16 +6,11 @@ compiled to `wasm32-unknown-unknown`, solved inside a visitor's tab. There is no
 server compute, no database and no account: everything on the page came out of the
 wasm build in this repository.
 
-**Live:** https://lab.samibentaleb.com, served by the Cloudflare Worker
-`tetris-lab` as static assets only (no Worker script). It went up on 2026-11-03 as
-version `2dc6de11-eefa-46ed-91a8-61adeca51af4`, deployed by hand from `rewrite`;
-from the first green push to `main`, `.github/workflows/deploy.yml` deploys it
-after a gate run. The maintainer steps that remain — Render, the repo rename, the
-`main` replacement merge, branch protection — are in
-[`docs/runbook.md`](docs/runbook.md).
+**Live:** https://lab.samibentaleb.com
 
-What the engine does is explained on the site itself, in the Explainer drawer, for
-the engine that actually ships. This README is the developer entry.
+Open the site to step through a solved board, inspect the beam search layers and
+compare scoring functions in the Explainer drawer. The rest of this README is
+for building and benchmarking the engine locally.
 
 ## What is here
 
@@ -137,7 +132,7 @@ completed `gates` run (`workflow_run`, filtered to a successful push on `main`)
 and uploads the exact `web/dist` tree the gates measured, with no second build. A
 hand-triggered run (`workflow_dispatch`, inputs `ref` and `alias`) uploads a
 *preview version* with `wrangler versions upload --preview-alias`; it changes no
-deployment.
+deployment. Maintainer cutover notes live in [`docs/runbook.md`](docs/runbook.md).
 
 ### The two secrets
 
@@ -196,4 +191,4 @@ was not observed, is in
 
 ## Licence
 
-MIT.
+[MIT](LICENSE).
